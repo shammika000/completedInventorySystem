@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Rajapaksha Inventory</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" th:href="@{/style.css}" />
+    <style>
+        :root {
+            --bg: #0b1220;
+            --panel: #0f172a;
+            --card: #111827;
+            --border: #1f2937;
+            --text: #e6edf3;
+            --muted: #94a3b8;
+            --primary: #2563eb;
+        }
+        body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+        .layout { display:flex; min-height:100vh; }
+        .sidebar { width: 280px; background: var(--panel); border-right:1px solid var(--border); padding: 28px 20px; position: sticky; top:0; align-self:flex-start; }
+        .brand { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+        .brand img { width:40px; height:40px; border-radius:10px; object-fit:cover; }
+        .brand h1 { font-size:18px; margin:0; letter-spacing:.3px; }
+        .nav { display:flex; flex-direction:column; gap:10px; }
+        .nav a { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; color:var(--text); text-decoration:none; background:transparent; border:1px solid var(--border); }
+        .nav a:hover { background: #0b1220; border-color:#334155; }
+        .nav .primary { background: var(--primary); border-color: transparent; }
+        .nav .primary:hover { filter: brightness(1.05); }
+        .content { flex:1; padding: 28px; }
+        .hero { display:grid; grid-template-columns: 1.2fr 1fr; gap:20px; }
+        .hero-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+        .hero h2 { margin:0 0 8px 0; font-size:24px; }
+        .hero p { color:var(--muted); margin:0 0 12px 0; }
+        .hero img { width:100%; height:100%; object-fit:cover; border-radius:16px; border:1px solid var(--border); }
+        .links { display:flex; gap:10px; margin-top:10px; }
+        .btn { display:inline-block; padding:10px 14px; background:var(--primary); color:white; border-radius:8px; text-decoration:none; font-weight:600; }
+        .btn.secondary { background:#374151; }
+        .topbar { display:flex; justify-content:flex-end; gap:10px; margin-bottom:14px; }
+        .topbar a { color:#60a5fa; text-decoration:none; }
+        @media (max-width: 900px){ .hero { grid-template-columns: 1fr; } .sidebar { width: 230px; } }
+    </style>
+    </head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="https://images.unsplash.com/photo-1581093588401-16d8f6f5c3b0?q=80&w=600&auto=format&fit=crop" alt="Logo">
+        <h1>Rajapaksha Inventory</h1>
+      </div>
+      <nav class="nav">
+        <a class="primary" th:href="@{/inventory}">Rajapaksha inventory</a>
+        <a th:href="@{/products}">Product Management</a>
+        <a th:href="@{/suppliers}">Supplier Management</a>
+        <a th:href="@{/admin/users}">User Management</a>
+        <a th:href="@{/returns}">Return & Refund</a>
+        <a th:href="@{/api/alerts/view}">Notifications & Alerts</a>
+        <div style="height:10px"></div>
+        <a class="secondary" th:href="@{/login}">Login</a>
+        <a class="secondary" th:href="@{/logout}">Logout</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <div class="topbar">
+        <a th:href="@{/home}">Home</a>
+      </div>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Welcome to Rajapaksha Inventory</h2>
+          <p>Manage products, suppliers, stock levels, returns, and alerts in one place.</p>
+          <div class="links">
+            <a class="btn" th:href="@{/inventory}">Open Rajapaksha inventory</a>
+            <a class="btn secondary" th:href="@{/products}">Open Products</a>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1200&auto=format&fit=crop" alt="Warehouse">
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

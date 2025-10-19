@@ -1,0 +1,189 @@
+
+
+body {
+    /* Background: Light, professional gradient */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #ffffff; /* Pure white background */
+    padding: 40px;
+    border-radius: 15px; /* Softer rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Deeper shadow for depth */
+}
+
+h1 {
+    /* Header style */
+    text-align: center;
+    color: #1a3a60; /* Darker, professional blue */
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    border-bottom: 3px solid #66b3ff; /* Accent line under the title */
+    padding-bottom: 10px;
+}
+
+/* ----------------- Input/Form Sections ----------------- */
+
+.create-alert-section {
+    background-color: #f5faff; /* Very light blue/gray background */
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #d1e5f7;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.create-alert-section h3 {
+    color: #1a3a60;
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.inline-form label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 5px;
+}
+
+.create-alert-section input {
+    padding: 10px;
+    margin-right: 15px;
+    border: 1px solid #c0cdda;
+    border-radius: 6px;
+    transition: border-color 0.3s;
+}
+
+.create-alert-section input:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+/* ----------------- Buttons ----------------- */
+
+.create-btn, .check-btn, .ack-btn, .delete-btn {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95em;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.create-btn {
+    background-color: #3385ff; /* Bright blue for Create */
+    color: #fff;
+}
+
+.create-btn:hover {
+    background-color: #1a6ac9;
+    transform: translateY(-1px);
+}
+
+.check-form {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.check-btn {
+    background-color: #1abc9c; /* Teal/Aqua for Check */
+    color: #fff;
+    padding: 12px 25px;
+    font-size: 1.05em;
+}
+
+.check-btn:hover {
+    background-color: #159b80;
+    transform: translateY(-1px);
+}
+
+.ack-btn {
+    background-color: #2ecc71; /* Success Green */
+    color: #fff;
+}
+
+.ack-btn:hover {
+    background-color: #27ae60;
+}
+
+.delete-btn {
+    background-color: #e74c3c; /* Danger Red */
+    color: #fff;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+
+/* ----------------- Table Styling ----------------- */
+
+table {
+    width: 100%;
+    border-collapse: separate; /* Use separate for rounded corners */
+    border-spacing: 0;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 10px; /* Rounded table corners */
+    overflow: hidden; /* Ensures borders/shadows look clean */
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e6ec;
+}
+
+th {
+    background-color: #4a90e2; /* Deep blue header */
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f9fb; /* Very light striped rows */
+}
+
+tr:hover {
+    background-color: #eef3f8; /* Highlight row on hover */
+}
+
+/* Status Styling */
+.status-pending {
+    font-weight: 700;
+    color: #e67e22; /* Warning Orange for pending */
+}
+
+.status-acknowledged {
+    font-weight: 700;
+    color: #2ecc71; /* Success Green for acknowledged */
+}
+
+.no-alerts-msg {
+    text-align: center;
+    font-size: 1.3em;
+    padding: 20px;
+    color: #7f8c8d;
+    background-color: #ecf0f1;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px dashed #bdc3c7;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0));
+    margin: 30px 0;
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${supplier.supplierId != null} ? 'Edit Supplier' : 'Add Supplier'">Supplier Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="text-center mb-4" th:text="${supplier.supplierId != null} ? 'Edit Supplier' : 'Add New Supplier'">
+        Add New Supplier
+    </h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Supplier Information</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Error Message Display -->
+                    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <span th:text="${error}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <form method="post"
+                          onsubmit="return validateForm()">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Supplier Name *</label>
+                                <input type="text" class="form-control" id="name" name="name"
+                                       th:value="${supplier.name}" required
+                                       minlength="2" maxlength="255">
+                                <div class="invalid-feedback">Please provide a valid supplier name (min 2 characters).</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactPerson" class="form-label">Contact Person *</label>
+                                <input type="text" class="form-control" id="contactPerson" name="contactPerson"
+                                       th:value="${supplier.contactPerson}" required
+                                       minlength="2" maxlength="255">
+                                <div class="invalid-feedback">Please provide a contact person name (min 2 characters).</div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                       th:value="${supplier.email}" required
+                                       pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                       title="Please enter a valid email address (must contain @ symbol)">
+                                <div class="invalid-feedback">Please provide a valid email address containing '@' symbol.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="text" class="form-control" id="phone" name="phone"
+                                       th:value="${supplier.phone}" required
+                                       pattern="^[\d+]+$"
+                                       title="Phone number must contain only digits and +"
+                                       maxlength="15"
+                                       placeholder="e.g., 0771234567 or +94771234567"
+                                       oninput="formatPhoneNumber(this)">
+                                <div class="invalid-feedback">
+                                    Phone number must contain only digits and +
+                                </div>
+                                <div class="form-text">
+                                    Enter phone number with digits and + only
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="3"
+                                      th:text="${supplier.address}" maxlength="500"></textarea>
+                            <div class="form-text">Maximum 500 characters</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category *</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option th:each="cat : ${categories}"
+                                        th:value="${cat}"
+                                        th:text="${cat}"
+                                        th:selected="${supplier.category == cat}">
+                                </option>
+                            </select>
+                            <div class="invalid-feedback">Please select a category.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a th:href="@{/suppliers}" class="btn btn-secondary me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary">
+                                <span th:text="${supplier.supplierId != null} ? 'Update Supplier' : 'Add Supplier'">
+                                    Add Supplier
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Form Validation Script -->
+<script>
+    function validateForm() {
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+
+        // Email validation
+        if (!email.includes('@')) {
+            alert('Email must contain @ symbol');
+            document.getElementById('email').focus();
+            return false;
+        }
+
+        // Phone validation - only digits and +
+        const cleanPhone = phone.replace(/\s/g, '');
+        if (cleanPhone === '') {
+            alert('Phone number is required');
+            document.getElementById('phone').focus();
+            return false;
+        }
+
+        if (!/^[\d+]+$/.test(cleanPhone)) {
+            alert('Phone number must contain only digits and +');
+            document.getElementById('phone').focus();
+            return false;
+        }
+
+        return true;
+    }
+
+    // Real-time phone number formatting
+    function formatPhoneNumber(input) {
+        // Remove all characters except digits and +
+        let value = input.value.replace(/[^\d+]/g, '');
+
+        // Ensure only one + at the beginning
+        if (value.includes('+')) {
+            const plusCount = (value.match(/\+/g) || []).length;
+            if (plusCount > 1 || value.indexOf('+') > 0) {
+                // Remove extra + symbols or + not at start
+                value = '+' + value.replace(/\+/g, '');
+            }
+        }
+
+        // Limit to 15 characters
+        if (value.length > 15) {
+            value = value.substring(0, 15);
+        }
+
+        // Update the input value
+        input.value = value;
+
+        // Simple validation feedback
+        const phoneField = document.getElementById('phone');
+        if (value !== '' && /^[\d+]+$/.test(value)) {
+            phoneField.classList.remove('is-invalid');
+            phoneField.classList.add('is-valid');
+        } else if (value.length > 0) {
+            phoneField.classList.remove('is-valid');
+            phoneField.classList.add('is-invalid');
+        } else {
+            phoneField.classList.remove('is-valid', 'is-invalid');
+        }
+    }
+
+    // Real-time email validation
+    document.getElementById('email').addEventListener('input', function(e) {
+        const email = this.value;
+        const emailField = document.getElementById('email');
+
+        if (email.includes('@') && email.includes('.') && email.length > 5) {
+            emailField.classList.remove('is-invalid');
+            emailField.classList.add('is-valid');
+        } else if (email.length > 0) {
+            emailField.classList.remove('is-valid');
+            emailField.classList.add('is-invalid');
+        } else {
+            emailField.classList.remove('is-valid', 'is-invalid');
+        }
+    });
+
+    // Bootstrap form validation
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.getElementsByTagName('form');
+            var validation = Array.prototype.filter.call(forms, function(form) {
+                form.addEventListener('submit', function(event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        }, false);
+    })();
+
+    // Initialize phone field validation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const phoneValue = document.getElementById('phone').value;
+        if (phoneValue) {
+            formatPhoneNumber(document.getElementById('phone'));
+        }
+
+        const emailValue = document.getElementById('email').value;
+        if (emailValue) {
+            document.getElementById('email').dispatchEvent(new Event('input'));
+        }
+    });
+</script>
+</body>
+</html>

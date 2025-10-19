@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications & Alerts - Rajapaksha Inventory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .content-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .btn-check-stock {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-check-stock:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .create-alert-section {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(254, 202, 87, 0.2);
+        }
+
+        .create-alert-section h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .inline-form {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .create-btn {
+            background: white;
+            color: #333;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .check-form {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .table th {
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 20px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background: #f8f9ff;
+            transform: scale(1.01);
+        }
+
+        .status-acknowledged {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ack-btn {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ack-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(116, 185, 255, 0.3);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .no-alerts-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #a8e6cf, #7fcdcd);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .inline-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-group {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🔔 Notifications & Alerts</h1>
+        <p>Stay informed about your inventory status</p>
+    </div>
+
+    <div class="main-content">
+        <div class="create-alert-section">
+            <h3>➕ Manually Create New Alert</h3>
+            <form th:action="@{/api/alerts/create}" method="post" class="inline-form">
+                <div class="form-group">
+                    <label for="productName">Product Name:</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="currentQuantity">Current Quantity:</label>
+                    <input type="number" id="currentQuantity" name="currentQuantity" required min="0">
+                </div>
+                <button type="submit" class="create-btn">Create Alert</button>
+            </form>
+        </div>
+
+        <div class="content-header">
+            <h2 class="content-title">Alert Management</h2>
+            <form th:action="@{/api/alerts/check}" method="post" class="check-form">
+                <button type="submit" class="btn-check-stock">
+                    🔍 Check Stock Levels Now
+                </button>
+            </form>
+        </div>
+
+        <div th:if="${alerts.isEmpty()}" class="no-alerts-msg">
+            🎉 No low stock alerts at the moment! 🎉
+        </div>
+
+        <div class="stats-grid" th:if="${!alerts.isEmpty()}">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${#lists.size(alerts)}">0</div>
+                <div class="stat-label">Total Alerts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${#lists.size(alerts.?[acknowledged])}">0</div>
+                <div class="stat-label">Acknowledged</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${#lists.size(alerts.?[!acknowledged])}">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" th:text="${#lists.size(alerts.?[currentQuantity == 0])}">0</div>
+                <div class="stat-label">Out of Stock</div>
+            </div>
+        </div>
+
+        <div class="table-container" th:if="${!alerts.isEmpty()}">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Current Quantity</th>
+                    <th>Creation Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="alert : ${alerts}">
+                    <td th:text="${alert.id}">1</td>
+                    <td th:text="${alert.productName}">Product Name</td>
+                    <td th:text="${alert.currentQuantity}">0</td>
+                    <td th:text="${#temporals.format(alert.createdAt, 'yyyy-MM-dd HH:mm')}">2025-01-01 10:00</td>
+                    <td>
+                        <span th:classappend="${alert.acknowledged} ? 'status-acknowledged' : 'status-pending'"
+                              th:text="${alert.acknowledged} ? 'Acknowledged' : 'Pending'">Pending</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons" style="display: flex; gap: 8px;">
+                            <form th:if="${!alert.acknowledged}"
+                                  th:action="@{'/api/alerts/' + ${alert.id} + '/acknowledge'}"
+                                  method="post" style="display: inline;">
+                                <button type="submit" class="ack-btn">✅ Acknowledge</button>
+                            </form>
+                            <span th:if="${alert.acknowledged}" style="color: #00b894; font-weight: 600;">✅ Acknowledged</span>
+                            <button th:onclick="|deleteAlert(${alert.id})|"
+                                    class="delete-btn">
+                                🗑️ Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+
+    // Function to handle the DELETE request for an alert
+    function deleteAlert(alertId) {
+        if (confirm('Are you sure you want to permanently delete Alert ID: ' + alertId + '?')) {
+
+            fetch('/api/alerts/' + alertId, {
+                method: 'DELETE',
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert('Alert ID ' + alertId + ' deleted successfully.');
+                        // Reload the page to show the updated list
+                        window.location.reload();
+                    } else if (response.status === 404) {
+                        alert('Error: Alert not found.');
+                    } else {
+                        // Attempt to read the error message from the body
+                        response.text().then(text => {
+                            alert('Error deleting alert: ' + (text || response.statusText));
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('A network error occurred while deleting the alert.');
+                });
+        }
+    }
+
+    /*]]>*/
+</script>
+</body>
+</html>
