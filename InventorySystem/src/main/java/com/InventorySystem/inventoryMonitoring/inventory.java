@@ -20,51 +20,37 @@ public class inventory {
 	private Integer quantity;
 	private Double unitPrice;
 
-	public Long getId() {
-		return id;
-	}
+	// ---------- New fields for Replenishment Strategy ----------
+	private Integer reorderPoint;
+	private Integer maxStock;
+	private Integer averageDemand;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+	// ---------- Getters & Setters ----------
+	public Long getId() { return id; }
+	public void setId(Long id) { this.id = id; }
 
-	public String getSku() {
-		return sku;
-	}
+	public String getSku() { return sku; }
+	public void setSku(String sku) { this.sku = sku; }
 
-	public void setSku(String sku) {
-		this.sku = sku;
-	}
+	public String getName() { return name; }
+	public void setName(String name) { this.name = name; }
 
-	public String getName() {
-		return name;
-	}
+	public String getDescription() { return description; }
+	public void setDescription(String description) { this.description = description; }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+	public Integer getQuantity() { return quantity; }
+	public void setQuantity(Integer quantity) { this.quantity = quantity; }
 
-	public String getDescription() {
-		return description;
-	}
+	public Double getUnitPrice() { return unitPrice; }
+	public void setUnitPrice(Double unitPrice) { this.unitPrice = unitPrice; }
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+	// ---------- New Getters & Setters ----------
+	public Integer getReorderPoint() { return reorderPoint; }
+	public void setReorderPoint(Integer reorderPoint) { this.reorderPoint = reorderPoint; }
 
-	public Integer getQuantity() {
-		return quantity;
-	}
+	public Integer getMaxStock() { return maxStock; }
+	public void setMaxStock(Integer maxStock) { this.maxStock = maxStock; }
 
-	public void setQuantity(Integer quantity) {
-		this.quantity = quantity;
-	}
-
-	public Double getUnitPrice() {
-		return unitPrice;
-	}
-
-	public void setUnitPrice(Double unitPrice) {
-		this.unitPrice = unitPrice;
-	}
+	public Integer getAverageDemand() { return averageDemand; }
+	public void setAverageDemand(Integer averageDemand) { this.averageDemand = averageDemand; }
 }

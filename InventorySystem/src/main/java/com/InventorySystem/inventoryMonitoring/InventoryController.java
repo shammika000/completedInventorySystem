@@ -1,16 +1,12 @@
 package com.InventorySystem.inventoryMonitoring;
 
-import java.util.List;
-import java.util.Optional;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/inventory")
@@ -22,6 +18,7 @@ public class InventoryController {
 		this.service = service;
 	}
 
+	// ---------- Existing CRUD ----------
 	@GetMapping
 	public String list(Model model) {
 		List<inventory> items = service.findAll();
@@ -79,6 +76,11 @@ public class InventoryController {
 		model.addAttribute("item", item.get());
 		return "inventory/details";
 	}
+
+	// ---------- NEW: Replenishment ----------
+	@GetMapping("/replenish/{id}")
+	public String replenish(@PathVariable Long id, @RequestParam String strategy) {
+		service.replenishInventory(id, strategy);
+		return "redirect:/inventory";
+	}
 }
-
-
